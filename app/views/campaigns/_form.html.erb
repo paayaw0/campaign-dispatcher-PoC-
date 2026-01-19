@@ -1,0 +1,30 @@
+<div class="panel">
+  <h2>Create a Campaign</h2>
+  <p class="muted">Enter a title and one recipient per line.</p>
+
+  <%= form_with model: campaign, class: "stack" do |form| %>
+    <% if campaign.errors.any? %>
+      <div class="alert alert--error">
+        <p class="alert__title">We couldn't save the campaign</p>
+        <ul>
+          <% campaign.errors.full_messages.each do |message| %>
+            <li><%= message %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="form-field">
+      <%= form.label :title %>
+      <%= form.text_field :title, placeholder: "Product launch teaser", class: "text-input" %>
+    </div>
+
+    <div class="form-field">
+      <%= form.label :recipients_input, "Recipients" %>
+      <%= form.text_area :recipients_input, rows: 6, placeholder: "Jane Doe, jane@example.com\n+15551234567", class: "textarea" %>
+      <p class="help-text">Use one recipient per line. Accepts "Name, email" or standalone phone numbers.</p>
+    </div>
+
+    <%= form.submit "Create campaign", class: "btn btn--primary" %>
+  <% end %>
+</div>

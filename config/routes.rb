@@ -18,7 +18,7 @@ Rails.application.routes.draw do
 
   resources :campaigns, only: %i[index create show] do
     member do
-      post :dispatch
+      post :launch
     end
   end
 

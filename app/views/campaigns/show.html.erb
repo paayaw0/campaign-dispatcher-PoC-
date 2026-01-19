@@ -1,0 +1,11 @@
+<% content_for :title, @campaign.title %>
+<%= turbo_stream_from ["campaign", @campaign.id, "recipients"] %>
+
+<div class="page-shell">
+  <div id="campaigns">
+    <%= render @campaign %>
+  </div>
+  <div class="page-actions">
+    <%= link_to "Back", campaigns_path, class: "btn btn--text" %>
+  </div>
+</div>

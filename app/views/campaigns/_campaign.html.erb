@@ -1,0 +1,61 @@
+<%= turbo_frame_tag dom_id(campaign) do %>
+  <%= turbo_stream_from ["campaign", campaign.id, "recipients"] %>
+
+  <article class="panel">
+    <div class="card-heading">
+      <div>
+        <p class="eyebrow">Campaign</p>
+        <h3><%= campaign.title %></h3>
+        <p class="muted">Created <%= time_ago_in_words(campaign.created_at) %> ago</p>
+      </div>
+      <span class="<%= status_badge_class(campaign.status) %>"><%= campaign.status.humanize %></span>
+    </div>
+
+    <dl class="stats">
+      <% total = campaign.recipients.size %>
+      <% sent = campaign.recipients.status_sent.count %>
+      <% queued = campaign.recipients.status_queued.count %>
+      <% failed = campaign.recipients.status_failed.count %>
+
+      <div>
+        <dt>Total</dt>
+        <dd><%= total %></dd>
+      </div>
+      <div>
+        <dt>Sent</dt>
+        <dd><%= sent %></dd>
+      </div>
+      <div>
+        <dt>Queued</dt>
+        <dd><%= queued %></dd>
+      </div>
+      <div>
+        <dt>Failed</dt>
+        <dd><%= failed %></dd>
+      </div>
+    </dl>
+
+    <div class="recipients-panel">
+      <div class="recipients-panel__header">
+        <p>Recipients</p>
+        <div>
+          <% if campaign.status_pending? %>
+            <%= button_to "Launch now", launch_campaign_path(campaign), method: :post, data: { turbo_confirm: "Start launching this campaign?" }, class: "btn btn--accent" %>
+          <% elsif campaign.status_processing? %>
+            <span class="badge badge--processing">Processing</span>
+          <% else %>
+            <span class="badge badge--success">Completed</span>
+          <% end %>
+        </div>
+      </div>
+
+      <div id="<%= dom_id(campaign, :recipients) %>" class="recipient-stack">
+        <% if campaign.recipients.any? %>
+          <%= render partial: "campaigns/recipient", collection: campaign.recipients, as: :recipient %>
+        <% else %>
+          <p class="muted">No recipients captured.</p>
+        <% end %>
+      </div>
+    </div>
+  </article>
+<% end %>

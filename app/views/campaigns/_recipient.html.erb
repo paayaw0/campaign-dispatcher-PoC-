@@ -1,0 +1,9 @@
+<%= turbo_frame_tag dom_id(recipient) do %>
+  <div class="recipient-card">
+    <div>
+      <p class="recipient-card__name"><%= recipient.name %></p>
+      <p class="recipient-card__contact"><%= recipient.email || recipient.phone_number %></p>
+    </div>
+    <span class="<%= status_badge_class(recipient.status) %>"><%= recipient.status.humanize %></span>
+  </div>
+<% end %>

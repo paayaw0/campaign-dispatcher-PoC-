@@ -1,0 +1,36 @@
+<% content_for :title, "Campaign Dashboard" %>
+<%= turbo_stream_from "campaigns" %>
+
+<div class="page-shell">
+  <header class="dashboard-hero">
+    <p class="eyebrow">Operations</p>
+    <h1>Campaign Dashboard</h1>
+    <p>Create a campaign, queue recipients, and watch delivery statuses update in real time.</p>
+  </header>
+
+  <div class="dashboard-grid">
+    <section class="dashboard-grid__form">
+      <turbo-frame id="campaign_form">
+        <%= render "form", campaign: @campaign %>
+      </turbo-frame>
+    </section>
+
+    <section class="dashboard-grid__list">
+      <div class="section-heading">
+        <div>
+          <h2>Recent campaigns</h2>
+          <p>Click launch to start processing a campaign.</p>
+        </div>
+        <span><%= pluralize(@campaigns.count, "campaign") %></span>
+      </div>
+
+      <div id="campaigns" class="campaign-stack">
+        <% if @campaigns.any? %>
+          <%= render @campaigns %>
+        <% else %>
+          <%= render "empty_state" %>
+        <% end %>
+      </div>
+    </section>
+  </div>
+</div>

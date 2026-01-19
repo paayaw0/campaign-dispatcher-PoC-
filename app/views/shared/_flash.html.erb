@@ -1,0 +1,7 @@
+<div id="flash" class="flash-region">
+  <% flash.each do |type, message| %>
+    <% next if message.blank? %>
+    <% tone = type.to_s == "alert" ? "flash flash--alert" : "flash flash--notice" %>
+    <div class="<%= tone %>"><%= message %></div>
+  <% end %>
+</div>

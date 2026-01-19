@@ -6,7 +6,7 @@ class DispatchCampaignJob < ApplicationJob
   def perform(campaign_id)
     campaign = Campaign.find(campaign_id)
 
-    campaign.status_processing!
+    campaign.status_processing! unless campaign.status_processing?
 
     campaign.recipients.find_each do |recipient|
       next unless recipient.status_queued?
