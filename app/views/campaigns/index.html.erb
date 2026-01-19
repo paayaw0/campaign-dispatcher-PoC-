@@ -1,5 +1,6 @@
 <% content_for :title, "Campaign Dashboard" %>
 <%= turbo_stream_from "campaigns" %>
+<%= turbo_stream_from "campaigns_meta" %>
 
 <div class="page-shell">
   <header class="dashboard-hero">
@@ -21,7 +22,7 @@
           <h2>Recent campaigns</h2>
           <p>Click launch to start processing a campaign.</p>
         </div>
-        <span><%= pluralize(@campaigns.count, "campaign") %></span>
+        <%= render "count", total: @campaigns.count %>
       </div>
 
       <div id="campaigns" class="campaign-stack">

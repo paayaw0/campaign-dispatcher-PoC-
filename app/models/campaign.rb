@@ -14,6 +14,7 @@ class Campaign < ApplicationRecord
 
   after_create_commit -> { broadcast_prepend_later_to "campaigns", partial: "campaigns/campaign", target: "campaigns", locals: { campaign: self } }
   after_update_commit -> { broadcast_replace_later_to "campaigns", partial: "campaigns/campaign", locals: { campaign: self } }
+  after_commit :broadcast_campaign_meta
 
   private
 
@@ -65,5 +66,9 @@ class Campaign < ApplicationRecord
     else
       [ nil, text ]
     end
+  end
+
+  def broadcast_campaign_meta
+    broadcast_replace_later_to "campaigns_meta", target: "campaigns_count", partial: "campaigns/count", locals: { total: Campaign.count }
   end
 end
