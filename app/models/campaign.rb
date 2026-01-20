@@ -40,16 +40,19 @@ class Campaign < ApplicationRecord
     name, contact = parse_contact_pair(trimmed)
 
     if contact.blank?
-      errors.add(:recipients_input, "Missing contact info for '#{trimmed}'")
+      errors.add(:base, "Missing contact info for '#{trimmed}'")
       return
     end
 
     attrs = { name: name.presence || contact }
 
-    if contact.include?("@")
+    if email_contact?(contact)
       attrs[:email] = contact
-    else
+    elsif phone_contact?(contact)
       attrs[:phone_number] = contact
+    else
+      errors.add(:base, "Missing contact info for '#{trimmed}'")
+      return
     end
 
     attrs
@@ -66,6 +69,14 @@ class Campaign < ApplicationRecord
     else
       [ nil, text ]
     end
+  end
+
+  def email_contact?(value)
+    value.include?("@")
+  end
+
+  def phone_contact?(value)
+    value.gsub(/\D/, "").present?
   end
 
   def broadcast_campaign_meta
