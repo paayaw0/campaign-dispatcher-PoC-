@@ -57,7 +57,7 @@ end
 group :test do
   # Use Capybara for integration testing [
   gem "capybara"
-  gem "selenium-webdriver", "~> 4.19"
+  gem "selenium-webdriver", "~> 4.41"
 end
 
 group :development do
